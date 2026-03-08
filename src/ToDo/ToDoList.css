@@ -1,0 +1,244 @@
+/* @import url("https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap");
+
+* {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+}
+
+:root {
+
+     --bg-main: #F8FAFC;
+     --bg-gradient: linear-gradient(180deg, #F8FAFC, #EEF2FF);
+     --card-bg: #FFFFFF;
+
+     --primary-blue: #2563EB;
+     --primary-purple: #7C3AED;
+
+     --text-primary: #000000;
+     --text-secondary: #475569;
+
+     --border-light: #CBD5E1;
+
+     --shadow-soft: rgba(15, 23, 42, 0.08);
+     --shadow-strong: rgba(15, 23, 42, 0.12);
+
+
+     --heading-font-size: 5em;
+     --sub-heading-font-size: 1.2em;
+     --normal-font-size: 1em;
+}
+
+
+
+.body {
+     background-color: var(--bg-main);
+     color: var(--text-primary);
+     font-family: "Saira Condensed", sans-serif;
+
+     text-align: center;
+     padding-top: 10%;
+
+     display: flex;
+     align-items: center;
+     justify-content: center;
+
+}
+
+#tasksContainer :first-child {
+     margin-top: 1.5em;
+}
+
+#tasksContainer li {
+     list-style: none;
+     margin-bottom: 1.5em;
+}
+
+.tasksAddContainer {
+     padding: 1em;
+     min-width: 40em;
+     border: 1px solid var(--border-light);
+}
+
+.taskInput {
+     padding: 0.4em 0.7em;
+     font-size: var(--normal-font-size);
+}
+
+.addButton {} */
+
+
+@import url("https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap");
+
+* {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+     transition-duration: .3s;
+}
+
+:root {
+     --bg-light: #f8fafc;
+     --card-bg-light: #ffffff;
+     --text-primary-light: #111827;
+     --text-secondary-light: #6b7280;
+     --border-light: #d1d5db;
+     --shadow-light: rgba(0, 0, 0, 0.05);
+     --btn-bg-light: #3b82f6;
+     --btn-hover-light: #2563eb;
+     --badge-pending-bg: #fde68a;
+     --badge-pending-text: #92400e;
+     --badge-completed-bg: #bbf7d0;
+     --badge-completed-text: #166534;
+
+
+
+     --bg-main: #F8FAFC;
+     --bg-gradient: linear-gradient(180deg, #F8FAFC, #EEF2FF);
+     --card-bg: #FFFFFF;
+
+     --text-primary: #000000;
+     --text-secondary: #475569;
+
+     --border-light: #CBD5E1;
+
+     --shadow-soft: rgba(15, 23, 42, 0.08);
+     --shadow-strong: rgba(15, 23, 42, 0.12);
+
+
+     --heading-font-size: 5em;
+     --sub-heading-font-size: 1.2em;
+     --normal-font-size: 1em;
+}
+
+.body {
+     font-family: "Saira Condensed", sans-serif;
+     text-align: center;
+     display: flex;
+     justify-content: center;
+     padding-top: 4em;
+     background-color: var(--bg-light);
+     color: var(--text-primary-light);
+     min-height: 100vh;
+}
+
+.tasksAddContainer {
+     background-color: var(--card-bg-light);
+     padding: 2em 2.5em;
+     border-radius: 12px;
+     box-shadow: 0 10px 20px var(--shadow-light);
+     width: 25em;
+     display: flex;
+     flex-direction: column;
+     gap: 1em;
+}
+
+.heading {
+     font-size: var(--heading-font-size);
+}
+
+.subHeading {
+     font-size: var(--sub-heading-font-size);
+}
+
+.taskInput {
+     flex-grow: 1;
+     padding: 0.5em 1em;
+     font-size: var(--normal-font-size);
+     border-radius: 8px;
+     border: 1px solid var(--border-light);
+     outline: none;
+     color: var(--text-primary-light);
+     font-weight: 500;
+}
+
+.taskInput:focus {
+     border-color: var(--btn-bg-light);
+     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+.addButton {
+     background-color: var(--btn-bg-light);
+     color: white;
+     padding: 0.5em 1.25em;
+     border: none;
+     border-radius: 10px;
+     cursor: pointer;
+}
+
+.addButton:focus {
+     background-color: var(--btn-hover-light);
+}
+
+#tasksContainer {
+     list-style: none;
+}
+
+#tasksContainer li {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     padding: 10px;
+     border-bottom: 1px solid #eee;
+}
+
+.taskText {
+     font-weight: 600;
+     color: var(--text-primary-light);
+     user-select: none;
+     width: 20em;
+     overflow: hidden;
+     text-overflow: ellipsis;
+     text-align: left;
+}
+
+.completed {
+     text-decoration: line-through;
+     color: var(--text-secondary-light) !important;
+}
+
+.status {
+     padding: 3px 10px;
+     border-radius: 9999px;
+     font-size: 0.75em;
+     font-weight: 600;
+     user-select: none;
+     border: none;
+     cursor: pointer;
+}
+
+.status.pending {
+     background-color: var(--badge-pending-bg);
+     color: var(--badge-pending-text);
+}
+
+.status.completed {
+     background-color: var(--badge-completed-bg);
+     color: var(--badge-completed-text);
+}
+
+.delete {
+     background: none;
+     border: none;
+     font-size: 1.1em;
+     color: #6b7280;
+     cursor: pointer;
+     user-select: none;
+     padding: 0 5px;
+     line-height: 1;
+}
+
+.delete:hover,
+.delete:focus {
+     color: #ef4444;
+}
+
+.footer {
+     margin-top: 1.5em;
+     display: flex;
+     justify-content: space-between;
+     font-weight: 500;
+     color: var(--text-secondary-light);
+     font-size: 0.9em;
+     user-select: none;
+}
